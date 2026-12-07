@@ -1,0 +1,157 @@
+/* ---------- 고객센터 ---------- */
+.support-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.support-nav {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--ink);
+}
+
+.support-nav a {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.support-nav a:hover {
+  color: var(--ink);
+}
+
+.support-nav .is-active {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.support-content h3 {
+  margin-bottom: 20px;
+  font-size: 22px;
+}
+
+.faq-list {
+  border-top: 1px solid var(--ink);
+}
+
+.faq-list li {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq-list button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 20px 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+  text-align: left;
+}
+
+.faq-list button::after {
+  content: '+';
+  margin-left: 16px;
+  font-size: 20px;
+  font-weight: 300;
+  color: var(--muted);
+}
+
+.faq-list .is-open button::after {
+  content: '−';
+}
+
+.faq-list p {
+  padding: 0 40px 22px 0;
+  line-height: 1.8;
+  color: var(--text);
+}
+
+.support-text {
+  max-width: 720px;
+  line-height: 1.85;
+}
+
+.support-text p + p {
+  margin-top: 14px;
+}
+
+.as-steps {
+  counter-reset: step;
+}
+
+.as-steps li {
+  position: relative;
+  padding: 16px 0 16px 44px;
+  border-bottom: 1px solid var(--line);
+  counter-increment: step;
+}
+
+.as-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 16px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--wood-dark);
+  color: #f4ebe0;
+  font-size: 13px;
+  line-height: 26px;
+  text-align: center;
+}
+
+.support-form {
+  display: grid;
+  gap: 16px;
+  max-width: 560px;
+}
+
+.support-form label {
+  display: grid;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.support-form .btn {
+  justify-self: start;
+}
+
+.support-done {
+  padding: 28px;
+  background: var(--surface);
+}
+
+.support-done p {
+  margin-bottom: 16px;
+}
+
+@media (max-width: 1080px) {
+  .support-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .support-nav {
+    flex-direction: row;
+    overflow-x: auto;
+    border-top: 0;
+    border-bottom: 1px solid var(--line);
+    scrollbar-width: none;
+  }
+
+  .support-nav a {
+    flex-shrink: 0;
+    padding: 12px 14px;
+    border-bottom: 2px solid transparent;
+  }
+
+  .support-nav .is-active {
+    border-bottom-color: var(--ink);
+  }
+}

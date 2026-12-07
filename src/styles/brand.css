@@ -1,0 +1,593 @@
+/* ---------- 브랜드 공통 ---------- */
+.brand-tabs {
+  display: flex;
+  gap: 4px;
+  padding-top: 24px;
+  padding-bottom: 8px;
+}
+
+.brand-tabs a {
+  padding: 8px 16px;
+  border-radius: 18px;
+  font-size: 14px;
+  color: var(--muted);
+  transition: color 0.2s, background 0.2s;
+}
+
+.brand-tabs a:hover {
+  color: var(--ink);
+}
+
+.brand-tabs a.active {
+  background: var(--ink);
+  color: #fff;
+}
+
+.brand-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sunset);
+}
+
+.brand-section {
+  padding-top: 112px;
+}
+
+.brand-title {
+  margin-bottom: 28px;
+  font-size: 28px;
+}
+
+.brand-intro {
+  padding-top: 48px;
+  padding-bottom: 40px;
+}
+
+.brand-intro h2 {
+  margin: 10px 0 14px;
+  font-size: 40px;
+}
+
+.brand-intro > p:last-child {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+/* ---------- 브랜드 소개 ---------- */
+.brand-hero {
+  position: relative;
+  margin-top: 16px;
+  overflow: hidden;
+  background: #1c1511;
+  color: #fff;
+}
+
+/* 메인 배너처럼 흐린 사진 위에 글씨 */
+.brand-hero-bg {
+  position: absolute;
+  inset: -60px;
+  width: calc(100% + 120px);
+  height: calc(100% + 120px);
+  object-fit: cover;
+  filter: blur(36px) brightness(0.5);
+}
+
+.brand-hero-inner {
+  position: relative;
+  padding-top: 120px;
+  padding-bottom: 120px;
+}
+
+.brand-hero .brand-label {
+  color: var(--sunset-light);
+}
+
+.brand-hero h2 {
+  margin: 14px 0 20px;
+  font-size: 52px;
+  line-height: 1.25;
+  color: #fff;
+}
+
+.brand-hero-inner > p:last-child {
+  font-size: 17px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.brand-studio {
+  display: grid;
+  grid-template-columns: 4fr 7fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.brand-studio h3 {
+  margin: 10px 0 16px;
+  font-size: 32px;
+}
+
+.brand-studio p {
+  margin-bottom: 24px;
+  line-height: 1.8;
+  color: var(--text);
+}
+
+.brand-studio ul {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.brand-studio img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.brand-services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--ink);
+  counter-reset: service;
+}
+
+.brand-services li {
+  padding: 32px 32px 8px 0;
+  counter-increment: service;
+}
+
+.brand-services li + li {
+  padding-left: 32px;
+  border-left: 1px solid var(--line);
+}
+
+.brand-services h4::before {
+  content: counter(service, decimal-leading-zero);
+  display: block;
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: var(--oak);
+}
+
+.brand-services h4 {
+  font-size: 20px;
+  color: var(--ink);
+}
+
+.brand-services p {
+  margin: 12px 0 18px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.brand-services a,
+.brand-sns a {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--wood);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.brand-lines {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.brand-lines a {
+  display: block;
+  height: 100%;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  transition: border-color 0.2s, transform 0.3s;
+}
+
+.brand-lines a:hover {
+  border-color: var(--ink);
+  transform: translateY(-4px);
+}
+
+.brand-lines span {
+  font-size: 12px;
+  color: var(--oak);
+}
+
+.brand-lines h4 {
+  margin: 6px 0 10px;
+  font-size: 18px;
+  color: var(--ink);
+}
+
+.brand-lines p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.brand-categories {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border-top: 1px solid var(--ink);
+}
+
+.brand-categories a {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 20px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand-categories li + li a {
+  border-left: 1px solid var(--line);
+}
+
+.brand-categories strong {
+  color: var(--ink);
+}
+
+.brand-categories span {
+  font-size: 13px;
+  color: var(--oak);
+}
+
+.brand-categories a:hover strong {
+  color: var(--sunset);
+}
+
+.brand-contact {
+  margin-top: 120px;
+  padding: 56px 0;
+  background: var(--surface);
+}
+
+.brand-contact .inner {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 64px;
+  align-items: center;
+}
+
+.brand-contact h3 {
+  margin-bottom: 6px;
+  font-size: 22px;
+}
+
+.brand-contact p {
+  color: var(--muted);
+}
+
+.brand-contact dl {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 4px 12px;
+  font-size: 14px;
+}
+
+.brand-contact dt {
+  color: var(--muted);
+}
+
+.brand-contact dd {
+  color: var(--ink);
+}
+
+.brand-sns {
+  display: grid;
+  gap: 8px;
+}
+
+.brand + .footer {
+  margin-top: 0;
+}
+
+/* ---------- 상업공간 납품 ---------- */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.portfolio-grid li {
+  animation: rise-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.portfolio-grid li:nth-child(4n + 2) { animation-delay: 0.05s; }
+.portfolio-grid li:nth-child(4n + 3) { animation-delay: 0.1s; }
+.portfolio-grid li:nth-child(4n + 4) { animation-delay: 0.15s; }
+
+.portfolio-grid a {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.portfolio-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.portfolio-grid a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 40%);
+}
+
+.portfolio-grid span {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  z-index: 1;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.portfolio-grid a:hover img {
+  transform: scale(1.05);
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+.brand-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.brand-steps li {
+  padding: 28px;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.brand-steps em {
+  font-size: 28px;
+  font-weight: 300;
+  font-style: normal;
+  color: var(--oak);
+}
+
+.brand-steps h4 {
+  margin: 12px 0 8px;
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.brand-steps p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.brand-note {
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.brand-cta {
+  margin-top: 120px;
+  padding: 88px 0;
+  background: var(--wood-dark);
+  color: #cbbcab;
+  text-align: center;
+}
+
+.brand-cta h3 {
+  font-size: 30px;
+  color: #f4ebe0;
+}
+
+.brand-cta p {
+  margin: 10px 0 32px;
+}
+
+.btn-outline-light {
+  border-color: rgba(244, 235, 224, 0.5);
+  color: #f4ebe0;
+}
+
+.btn-outline-light:hover {
+  border-color: #f4ebe0;
+  background: #f4ebe0;
+  color: var(--ink);
+}
+
+/* ---------- 주문제작 ---------- */
+.custom-top-list {
+  display: grid;
+  gap: 24px;
+}
+
+.custom-top-list > li {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 48px;
+  align-items: center;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.custom-top-img {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
+.custom-top-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.custom-top-text h3 {
+  font-size: 24px;
+}
+
+.custom-top-text > p {
+  margin: 8px 0 20px;
+  color: var(--muted);
+}
+
+.custom-top-text li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.custom-top-text li a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.custom-top-text li strong {
+  flex-shrink: 0;
+  color: var(--ink);
+}
+
+/* ---------- 헤더 브랜드 서브메뉴 ---------- */
+.brand-menu {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.brand-menu a {
+  display: block;
+}
+
+.brand-menu-img {
+  display: block;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 14px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.brand-menu-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.brand-menu a:hover img {
+  transform: scale(1.04);
+}
+
+.brand-menu strong {
+  display: block;
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.brand-menu span:last-child {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ---------- 반응형 ---------- */
+@media (max-width: 1080px) {
+  .brand-studio,
+  .brand-contact .inner,
+  .custom-top-list > li {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .brand-services {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-services li,
+  .brand-services li + li {
+    padding: 28px 0;
+    border-left: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .brand-lines,
+  .brand-steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .brand-categories {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .portfolio-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .brand-tabs {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .brand-tabs a {
+    flex-shrink: 0;
+  }
+
+  .brand-hero-inner {
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+
+  .brand-hero h2,
+  .brand-intro h2 {
+    font-size: 32px;
+  }
+
+  .brand-section {
+    padding-top: 72px;
+  }
+
+  .brand-steps,
+  .portfolio-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .brand-lines {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-categories {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .brand-categories li + li a {
+    border-left: 0;
+  }
+
+  .brand-cta h3 {
+    font-size: 23px;
+  }
+}

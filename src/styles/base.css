@@ -1,0 +1,285 @@
+/* ---------- 색상 · 폰트 ---------- */
+:root {
+  /* 바탕 */
+  --bg: #faf7f2;
+  --surface: #f1ebe3;
+  --line: #e4dbd0;
+
+  /* 글자 */
+  --ink: #231c17;
+  --text: #3e342d;
+  --muted: #8b7e73;
+
+  /* 우드 */
+  --wood: #7a4f33;
+  --wood-dark: #2e211a;
+  --oak: #c9a37e;
+
+  /* 노을 */
+  --sunset: #d9643a;
+  --sunset-light: #f4c9a6;
+  --dusk: linear-gradient(115deg, var(--bg) 38%, #f7e3d0 70%, #f0c4a0 100%);
+
+  --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --header-h: 76px;
+  --radius: 8px; /* 사진 모서리 */
+  --radius-sm: 4px;
+}
+
+/* ---------- reset ---------- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  word-break: keep-all;
+  -webkit-font-smoothing: antialiased;
+}
+
+li {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--ink);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sunset);
+  outline-offset: 2px;
+}
+
+/* ---------- 공통 ---------- */
+.inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.blind {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  padding: 0 28px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn-dark {
+  background: var(--ink);
+  color: #fff;
+}
+
+.btn-dark:hover:not(:disabled) {
+  background: var(--wood);
+}
+
+.btn-line {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.btn-line:hover:not(:disabled) {
+  background: var(--ink);
+  color: #fff;
+}
+
+.btn-light {
+  background: #fff;
+  color: var(--ink);
+}
+
+.btn-light:hover {
+  background: var(--sunset);
+  color: #fff;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* 수량 조절 */
+.qty {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.qty button {
+  width: 38px;
+  height: 100%;
+  font-size: 16px;
+}
+
+.qty button:disabled {
+  color: var(--line);
+}
+
+.qty span {
+  min-width: 36px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 입력폼 */
+input[type='text'],
+input[type='email'],
+input[type='password'],
+input[type='tel'],
+input:not([type]),
+select,
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: #fff;
+  padding: 0 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input:not([type='checkbox']):not([type='radio']),
+select {
+  height: 48px;
+}
+
+textarea {
+  padding: 12px 14px;
+  resize: vertical;
+}
+
+/* 선택상자: 오른쪽 화살표를 테두리에서 16px 띄운다 */
+select {
+  appearance: none;
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%238b7e73' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 12px 8px;
+  cursor: pointer;
+}
+
+select:disabled {
+  background-color: var(--surface);
+  cursor: default;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--ink);
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--ink);
+}
+
+.form-error {
+  font-size: 14px;
+  color: #b93a2b;
+}
+
+.form-success {
+  font-size: 14px;
+  color: #3d6b3a;
+}
+
+.form-note {
+  margin-top: 20px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* 스크롤 등장 효과 */
+.reveal {
+  opacity: 0;
+  transform: translateY(48px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .inner {
+    padding: 0 20px;
+  }
+}
